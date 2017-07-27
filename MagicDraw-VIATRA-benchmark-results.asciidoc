@@ -1,27 +1,247 @@
-= Benchmark environment
-- MagicDraw 18.5 
-- Installed plugins (add links)
-  - SysML Plugin
-  - Cameo Requirements Modeler
-  - Cameo Simulation Toolkit
-  - ProjectMerge
-  - Document Modeling
-  - Model Development Kit (MDK)
-- Runtime parameters
-  - -Xmx8G -Xms4G -Xss1024K
-== Server specifications (TODO Abel)
+== Benchmark environment
+* MagicDraw 18.5
+* Installed plugins (add links)
+** SysML Plugin
+** Cameo Requirements Modeler
+** Cameo Simulation Toolkit
+** ProjectMerge
+** Document Modeling
+** Model Development Kit (MDK)
+* Runtime parameters
+  ** -Xmx8G -Xms4G -Xss1024K
+* Server specifications (TODO Abel)
+
 == Model instances
-- various sized instances of the TMT model (add link)
-- created via copy pasting the work packages of the TMT model
-- each added copy is on a new structure level --> deep model hieararchy --> does not hinder the MD UI unnecessarily
-- model sizes
-  - 300000 Elements (Default TMT)
-  - 540000 Elements (TMT 2X)
-  - 780000 Elements (TMT 3X)
-  - 1040000 Elements (TMT 4X)
-  - 1260000 Elements (TMT 5X)
+* various sized instances of the TMT model (add link)
+* created via copy pasting the work packages of the TMT model
+* each added copy is on a new structure level --> deep model hieararchy --> does not hinder the MD UI unnecessarily
+* model sizes
+** 300000 Elements (Default TMT)
+** 540000 Elements (TMT 2X)
+** 780000 Elements (TMT 3X)
+** 1040000 Elements (TMT 4X)
+** 1260000 Elements (TMT 5X)
+
 == Queries
 
+=== blocksOrRequirementsOrConstraints()
+* returns classes with 'Block' or 'Requirement' SysML stereotype
+* OR classes with 'Constraint' SysML stereotype that are not involved as part of a dependency
+
+[source,java]
+----
+/**
+ * Disjunction reusing the blocksOrRequirements and constraintBlocks patterns and the negation of dependencies.
+ */
+pattern blocksOrRequirementsOrConstraints(class : Class) {
+  find blocksOrRequirements(class);
+} or {
+	find constraintBlocks(class);
+	neg find dependencies(class, _); /
+	neg find dependencies(_, class);
+}
+
+/**
+ * Disjunction of blocks and requirements.
+ */
+pattern blocksOrRequirements(class : Class) {
+	find blocks(class);
+} or {
+	find requirements(class);
+}
+
+/**
+ * Querying all instances of an EClass that have an instance of the Stereotype 'Block'
+ */
+pattern blocks(class : Class) {
+    Class.appliedStereotypeInstance.classifier.name(class, "Block");
+}
+
+/**
+ * Querying all instances of an EClass that have an instance of the Stereotype 'Requirement'
+ */
+pattern requirements(class : Class) {
+	Class.appliedStereotypeInstance.classifier.name(class, "Requirement");
+}
+
+/**
+ * Querying all instances of an EClass that have an instance of the Stereotype 'Constraint'
+ */
+pattern constraintBlocks(class : Class) {
+	Class.appliedStereotypeInstance.classifier.name(class, "Constraint");
+}
+
+/**
+ * Checks if there is a dependency relation between two Named Elements
+ */
+pattern dependencies(source : NamedElement, target : NamedElement) {
+	Dependency.supplier(dependency, target);
+	Dependency.client(dependency, source);
+}
+----
+
+=== transitiveSubstatesWithCheck3()
+* States with more than 1 incoming transitions and their transitive substates
+
+[source,java]
+----
+pattern transitiveSubstatesWithCheck3(state : State, transitiveSubstate : State) {
+	find statesWithMoreIncomingTransitions(state);
+  //Transitive closure
+	find parentState+(transitiveSubstate, state);
+}
+
+pattern statesWithMoreIncomingTransitions(state : State)  {
+	transitionCount == count find incomingTransitions(_, state);
+	check (transitionCount > 1);
+}
+
+/**
+ * Simple pattern for transitive closures.
+ * Checks parent-child relation between states
+ */
+pattern parentState(state : State, parentState : State) {
+	State.region(parentState, subregion);
+	Region.subvertex(subregion, state);
+}
+----
+
+=== alphabeticalDependencies()
+
+* Queries NamedElement pairs which are connected by a dependency and the source elements' name is shorter than the target's
+
+[source,java]
+----
+pattern alphabeticalDependencies(source : NamedElement, target : NamedElement) {
+	find namesOfDependencyEndpoints(source, sourceName, target, targetName);
+	check (sourceName < targetName);
+}
+
+pattern namesOfDependencyEndpoints(source : NamedElement, sourceName : java ^java.lang.String, target : NamedElement, targetName : java ^java.lang.String) {
+	find dependencies(source, target);
+	NamedElement.name(source, sourceName);
+	NamedElement.name(target, targetName);
+}
+----
+
+=== circularDependencies()
+
+* Queries Dependency elements that are part of a dependency circle
+
+[source,java]
+----
+/*
+ * Pattern responsible for detecting circular dependency chains.
+ */
+pattern circularDependencies(dependency : Dependency) {
+    find dependencyChains+(dependency, dependency);
+}
+
+/**
+ * Pattern describing succession relation between two dependencies.
+ */
+pattern dependencyChains(source : Dependency, target : Dependency) {
+    Dependency.supplier(source, elem);
+    Dependency.client(target, elem);
+}
+----
+
+=== loopTransitionWithTriggerEffectEventNoGuard()
+* Queries the following tuple:
+** State
+** Transition
+** Trigger
+** Event
+** Activity
+
+* Where the state has a loop transition that has a trigger, some effect as an Activity, has no guard and defines an event
+
+[source,java]
+----
+/**
+ * A loop transition that
+ * - Has a trigger
+ * - Has some effect that is an activity
+ * - Has no guard
+ * - defines an event
+ *
+ */
+pattern loopTransitionWithTriggerEffectEventNoGuard(state : State, transition : Transition, trigger : Trigger, event : Event, effect : Activity) {
+	Transition.source(transition, state);
+	Transition.target(transition, state);
+	Transition.kind(transition, ::external);
+	Transition.trigger(transition, trigger);
+	Transition.effect(transition, effect);
+	neg find transitionWithGuard(transition, _);
+	Trigger.event(trigger, event);
+}
+
+private pattern transitionWithGuard(trans : Transition, guard : Constraint){
+	Transition.guard(trans, guard);
+}
+----
+
+=== transitionPointingOutOfCompState()
+* A transition that connects two states with the following properties
+** Source state is a member of a composite state
+** Target state is a member of the same state machine, however not contained in a composite state
+** Target state has an outgoing transition towards a final state
 
 
-= Benchmark results
+[source,java]
+----
+pattern transitionPointingOutOfCompState(source : State, target : Vertex, transition : Transition) {
+	Transition.source(transition, source);
+	Transition.target(transition, target);
+
+	//pattern for target side element
+	Vertex.container(target, targetRegion);
+	Region.stateMachine(targetRegion, _);
+	Vertex.outgoing(target, targetVertexTransition);
+	Transition.target(targetVertexTransition, finalState);
+	FinalState(finalState);
+
+	//Pattern for source side element
+	find parentState+(source, sourceParent);
+	State.container.stateMachine(sourceParent, _ );
+
+}
+
+/**
+ * Simple pattern for transitive closures.
+ */
+pattern parentState(state : State, parentState : State) {
+	State.region(parentState, subregion);
+	Region.subvertex(subregion, state);
+}
+----
+
+=== stateWithMostSubstates()
+* Queries the state with the largest amount of transitive substates with short names
+
+[source,java]
+----
+pattern stateWithMostSubstates(state : State) {
+	_count == max find numberOfTransitiveSubstates(state, #substateCount);
+}
+
+pattern numberOfTransitiveSubstates(state : State, transitiveSubstateCount : java ^java.lang.Integer) {
+	transitiveSubstateCount == count find transitiveSubstatesWithCheck(state, _);
+}
+
+pattern transitiveSubstatesWithCheck(state : State, transitiveSubstate : State) {
+	find statesWithShortNames(state);
+	find parentState+(transitiveSubstate, state);
+}
+
+/**
+ * Returns states with short names.
+ */
+pattern statesWithShortNames(state : State) {
+	State.name(state, name);
+	check(name.length < 6);
+}
+----
+
+
+== Benchmark results
