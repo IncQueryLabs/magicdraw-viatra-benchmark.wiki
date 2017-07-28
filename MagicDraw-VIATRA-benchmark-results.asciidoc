@@ -246,5 +246,40 @@ pattern statesWithShortNames(state : State) {
 }
 ----
 
-
 == Benchmark results
+
+=== blocksOrRequirementsOrConstraints()
+
+image::images\blocksOrRequirementsOrConstraints\init_time.png[Initialization time]
+image::images\blocksOrRequirementsOrConstraints\result_time.png[Query result set retrieval time]
+
+=== transitiveSubstatesWithCheck3()
+
+image::images\transitiveSubstatesWithCheck3\init_time.png[Initialization time]
+image::images\transitiveSubstatesWithCheck3\result_time.png[Query result set retrieval time]
+
+=== alphabeticalDependencies()
+
+image::images\alphabeticalDependencies\init_time.png[Initialization time]
+image::images\alphabeticalDependencies\result_time.png[Query result set retrieval time]
+
+=== circularDependencies()
+
+image::images\circularDependencies\init_time.png[Initialization time]
+image::images\circularDependencies\result_time.png[Query result set retrieval time]
+
+=== loopTransitionWithTriggerEffectEventNoGuard()
+
+image::images\loopTransitionWithTriggerEffectEventNoGuard\init_time.png[Initialization time]
+image::images\loopTransitionWithTriggerEffectEventNoGuard\result_time.png[Query result set retrieval time]
+
+=== transitionPointingOutOfCompState()
+
+image::images\transitionPointingOutOfCompState\init_time.png[Initialization time]
+image::images\transitionPointingOutOfCompState\result_time.png[Query result set retrieval time]
+
+=== stateWithMostSubstates()
+
+
+image::images\stateWithMostSubstates\init_time.png[Initialization time]
+image::images\stateWithMostSubstates\result_time.png[Query result set retrieval time]
