@@ -1,32 +1,65 @@
+== Benchmark goals
+
+The goal of this benchmark is to measure the query speed and memory overhead of the VIATRA query framework using organic SysML model instances. The measurements are taking place in a MagicDraw-based ecosystem. During the benchmark a properties of various queries are measured, while they are being executed using a number of query engine implementations.
+
+*Measured metrics:*
+
+* *Initialization time*: The time it takes to initialize the VIATRA query framework on a loaded model.
+
+* *Query result calculation time*: The time it takes to fetch the result set of a given query over an already initialized VIATRA query engine.
+
+* *Query result set size:* Size of the result set of a selected query over the given model instance.
+
+* *Overall memory usage:* Overall allocated memory of the measured MagicDraw instance after querying.
+
+* *Memory overhead of VIATRA:* Memory overhead added by initializing a VIATRA query engine over a model instance, and executing a given query on it.
+
+
 == Benchmark environment
-* MagicDraw 18.5
-* Installed plugins (add links)
-** SysML Plugin
-** Cameo Requirements Modeler
-** Cameo Simulation Toolkit
-** ProjectMerge
-** Document Modeling
-** Model Development Kit (MDK)
-* Runtime parameters
-  ** -Xmx8G -Xms4G -Xss1024K
-* Server specifications (TODO Abel)
+During the execution of the benchmark the following environment was used:
+
+* MagicDraw 18.4
+* Installed plugins:
+** https://www.nomagic.com/product-addons/magicdraw-addons/sysml-plugin[SysML Plugin]
+** https://www.nomagic.com/product-addons/magicdraw-addons/cameo-requirements-modeler-plugin[Cameo Requirements Modeler]
+** https://www.nomagic.com/product-addons/magicdraw-addons/cameo-simulation-toolkit[Cameo Simulation Toolkit]
+** https://www.nomagic.com/product-addons/magicdraw-addons/merge-plugin[ProjectMerge]
+** https://www.magicdraw.com/files/plugins/Document_Modeling_Plugin_184.zip[Document Modeling]
+** https://www.magicdraw.com/files/plugins/Excel_Import_184.zip[Excel import]
+** https://github.com/Open-MBEE/mdk[Open-MBEE Model Development Kit (MDK)]
+
+* Runtime JVM memory parameters
+  ** Heap size: -Xmx8G -Xms4G
+  ** Stack size: -Xss1024K
+
+* Server specifications
+** http://ark.intel.com/products/80815/Intel-Core-i5-4590-Processor-6M-Cache-up-to-3_70-GHz[CPU: Intel(R) Core(TM) i5-4590 CPU @ 3.30GHz]
+** Memory: 16GB DDR3 @ 1600 MHz
+** Disk: 120 GB Samsung SSD 850 EVO
 
 == Model instances
-* various sized instances of the TMT model (add link)
-* created via copy pasting the work packages of the TMT model
-* each added copy is on a new structure level --> deep model hieararchy --> does not hinder the MD UI unnecessarily
-* model sizes
+The benchmark is executed on various sized instances of the https://github.com/Open-MBEE/TMT-SysML-Model[Thirty-meter-telescope] (TMT) model. These instances are created via copy-pasting the work packages of the original TMT model. Each added copy is on a new structure level, resulting in deep model hierarchy. This way the size of the model does not hinder the MagicDraw UI unnecessarily.
+
+Sizes of each used model instance (number of total EObjects)
+
 ** 300000 Elements (Default TMT)
 ** 540000 Elements (TMT 2X)
 ** 780000 Elements (TMT 3X)
 ** 1040000 Elements (TMT 4X)
 ** 1260000 Elements (TMT 5X)
 
+== Measured query engine backend implementations
+The VIATRA Query Framework features multiple query evaluation backend implementations.
+
+* *Incremental backend based on Rete networks*: Stores individual constraints of queries along with their result sets in a graph network (Rete network). This network serves as a cache that is maintained on the fly as the model instance is modified. More information about the Rete algorithm can be found http://www.sciencedirect.com/science/article/pii/S0167642314000082[in the following article].
+* *Local search backend*: With the local-search backend, the search is restarted from scratch each time a query evaluation is requested. The search is executed based on a search plan that selects the first node to be matched and defines the order in which individual query constraints are evaluated. More information about the Rete and LS algorithms can be found http://www.sciencedirect.com/science/article/pii/S0950584915000051[here]
+* *Hybrid backend*: Combines the positive aspects of Rete and LS based querying. Allow the user to mark conditions to be executed solely by the Rete engine, while others will be executed using local search. This way certain patterns can be optimized to be run with the backend that match their characteristics the best.
+
 == Queries
 
 === blocksOrRequirementsOrConstraints()
-* returns classes with 'Block' or 'Requirement' SysML stereotype
-* OR classes with 'Constraint' SysML stereotype that are not involved as part of a dependency
+
+Returns classes with 'Block' or 'Requirement' SysML stereotype, or classes with 'Constraint' SysML stereotype that are not involved as part of a dependency
 
 [source,java]
 ----
@@ -81,7 +114,7 @@ pattern dependencies(source : NamedElement, target : NamedElement) {
 ----
 
 === transitiveSubstatesWithCheck3()
-* States with more than 1 incoming transitions and their transitive substates
+Queries states with more than 1 incoming transition and their transitive substates as well. (Here transitive substate means every state that is in a region contained by the 'state' parameter in a way)
 
 [source,java]
 ----
@@ -108,7 +141,7 @@ pattern parentState(state : State, parentState : State) {
 
 === alphabeticalDependencies()
 
-* Queries NamedElement pairs which are connected by a dependency and the source elements' name is shorter than the target's
+Queries NamedElement pairs which are connected by a dependency and the source elements' name is shorter than the target's.
 
 [source,java]
 ----
@@ -126,7 +159,7 @@ pattern namesOfDependencyEndpoints(source : NamedElement, sourceName : java ^jav
 
 === circularDependencies()
 
-* Queries Dependency elements that are part of a dependency circle
+Queries Dependency elements that are part of a dependency circle. Allowing fast circular dependency detection.
 
 [source,java]
 ----
@@ -147,14 +180,16 @@ pattern dependencyChains(source : Dependency, target : Dependency) {
 ----
 
 === loopTransitionWithTriggerEffectEventNoGuard()
-* Queries the following tuple:
-** State
-** Transition
-** Trigger
-** Event
-** Activity
 
-* Where the state has a loop transition that has a trigger, some effect as an Activity, has no guard and defines an event
+Queries the following tuple:
+
+* State
+* Transition
+* Trigger
+* Event
+* Activity
+
+Where the state has a loop transition that has a trigger, some effect as an Activity, has no guard and defines an event.
 
 [source,java]
 ----
@@ -182,10 +217,11 @@ private pattern transitionWithGuard(trans : Transition, guard : Constraint){
 ----
 
 === transitionPointingOutOfCompState()
-* A transition that connects two states with the following properties
-** Source state is a member of a composite state
-** Target state is a member of the same state machine, however not contained in a composite state
-** Target state has an outgoing transition towards a final state
+Queries transitions that connect two states with the following properties:
+
+* Source state is a member of a composite state
+* Target state is a member of the same state machine, however not contained in a composite state
+* Target state has an outgoing transition towards a final state
 
 
 [source,java]
@@ -217,7 +253,8 @@ pattern parentState(state : State, parentState : State) {
 ----
 
 === stateWithMostSubstates()
-* Queries the state with the largest amount of transitive substates with short names
+
+Queries the state with the largest amount of transitive substates whose names are shorter than 6 characters.
 
 [source,java]
 ----
@@ -246,40 +283,153 @@ pattern statesWithShortNames(state : State) {
 }
 ----
 
+=== allBenchmarkedQueries()
+
+Reuses every other benchmarked query in an 'OR' relation. This way overall memory overhead can be measured if a number queries are used.
+
+[source,java]
+----
+pattern allBenchmarkedQueries(param : NamedElement) {
+	find blocksOrRequirementsOrConstraints(param);
+} or {
+	find transitiveSubstatesWithCheck3(param, _);
+} or {
+	find alphabeticalDependencies(param, _);
+} or {
+	find circularDependencies(param);
+} or {
+	find loopTransitionWithTriggerEffectEventNoGuard(param, _, _, _, _);
+} or {
+	find transitionPointingOutOfCompState(param, _, _);
+}
+----
+
 == Benchmark results
 
 === blocksOrRequirementsOrConstraints()
 
+==== Evaluation time
+
 image::images\blocksOrRequirementsOrConstraints\init_time.png[Initialization time]
 image::images\blocksOrRequirementsOrConstraints\result_time.png[Query result set retrieval time]
 
+==== Memory
+
+image::images\blocksOrRequirementsOrConstraints\init_memory.png[Memory after initialization]
+image::images\blocksOrRequirementsOrConstraints\init_memory_delta.png[Memory overhead after initialization]
+
+==== Result set size
+
+image::images\blocksOrRequirementsOrConstraints\result_size.png[Result set size]
+
 === transitiveSubstatesWithCheck3()
 
-image::images\transitiveSubstatesWithCheck3\init_time.png[Initialization time]
-image::images\transitiveSubstatesWithCheck3\result_time.png[Query result set retrieval time]
+==== Evaluation time
+
+image::images\blocksOrRequirementsOrConstraints\init_time.png[Initialization time]
+image::images\blocksOrRequirementsOrConstraints\result_time.png[Query result set retrieval time]
+
+==== Memory
+
+image::images\blocksOrRequirementsOrConstraints\init_memory.png[Memory after initialization]
+image::images\blocksOrRequirementsOrConstraints\init_memory_delta.png[Memory overhead after initialization]
+
+==== Result set size
+
+image::images\blocksOrRequirementsOrConstraints\result_size.png[Result set size]
 
 === alphabeticalDependencies()
 
-image::images\alphabeticalDependencies\init_time.png[Initialization time]
-image::images\alphabeticalDependencies\result_time.png[Query result set retrieval time]
+==== Evaluation time
+
+image::images\blocksOrRequirementsOrConstraints\init_time.png[Initialization time]
+image::images\blocksOrRequirementsOrConstraints\result_time.png[Query result set retrieval time]
+
+==== Memory
+
+image::images\blocksOrRequirementsOrConstraints\init_memory.png[Memory after initialization]
+image::images\blocksOrRequirementsOrConstraints\init_memory_delta.png[Memory overhead after initialization]
+
+==== Result set size
+
+image::images\blocksOrRequirementsOrConstraints\result_size.png[Result set size]
 
 === circularDependencies()
+
+==== Evaluation time
 
 image::images\circularDependencies\init_time.png[Initialization time]
 image::images\circularDependencies\result_time.png[Query result set retrieval time]
 
+==== Memory
+
+image::images\circularDependencies\init_memory.png[Memory after initialization]
+image::images\circularDependencies\init_memory_delta.png[Memory overhead after initialization]
+
+==== Result set size
+
+image::images\circularDependencies\result_size.png[Result set size]
+
 === loopTransitionWithTriggerEffectEventNoGuard()
+
+==== Evaluation time
 
 image::images\loopTransitionWithTriggerEffectEventNoGuard\init_time.png[Initialization time]
 image::images\loopTransitionWithTriggerEffectEventNoGuard\result_time.png[Query result set retrieval time]
 
+==== Memory
+
+image::images\loopTransitionWithTriggerEffectEventNoGuard\init_memory.png[Memory after initialization]
+image::images\loopTransitionWithTriggerEffectEventNoGuard\init_memory_delta.png[Memory overhead after initialization]
+
+==== Result set size
+
+image::images\loopTransitionWithTriggerEffectEventNoGuard\result_size.png[Result set size]
+
 === transitionPointingOutOfCompState()
+
+TODO RUN THIS QUERY AND UPDATE DIAGRAMS
+
+==== Evaluation time
 
 image::images\transitionPointingOutOfCompState\init_time.png[Initialization time]
 image::images\transitionPointingOutOfCompState\result_time.png[Query result set retrieval time]
 
-=== stateWithMostSubstates()
+==== Memory
 
+image::images\transitionPointingOutOfCompState\init_memory.png[Memory after initialization]
+image::images\transitionPointingOutOfCompState\init_memory_delta.png[Memory overhead after initialization]
+
+==== Result set size
+
+image::images\transitionPointingOutOfCompState\result_size.png[Result set size]
+
+=== stateWithMostSubstates()
+==== Evaluation time
 
 image::images\stateWithMostSubstates\init_time.png[Initialization time]
 image::images\stateWithMostSubstates\result_time.png[Query result set retrieval time]
+
+==== Memory
+
+image::images\stateWithMostSubstates\init_memory.png[Memory after initialization]
+image::images\stateWithMostSubstates\init_memory_delta.png[Memory overhead after initialization]
+
+==== Result set size
+
+image::images\stateWithMostSubstates\result_size.png[Result set size]
+
+=== allBenchmarkedQueries()
+==== Evaluation time
+
+image::images\allBenchMarkedQueries\init_time.png[Initialization time]
+image::images\allBenchMarkedQueries\result_time.png[Query result set retrieval time]
+
+==== Memory
+
+image::images\allBenchMarkedQueries\init_memory.png[Memory after initialization]
+image::images\allBenchMarkedQueries\init_memory_delta.png[Memory overhead after initialization]
+
+==== Result set size
+
+image::images\allBenchMarkedQueries\result_size.png[Result set size]
