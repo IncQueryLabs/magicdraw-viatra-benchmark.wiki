@@ -1,6 +1,6 @@
 == Benchmark goals
 
-The goal of this benchmark is to measure the query speed and memory overhead of the VIATRA query framework using organic SysML model instances. The measurements are taking place in a MagicDraw-based ecosystem. During the benchmark a properties of various queries are measured, while they are being executed using a number of query engine implementations.
+The goal of this benchmark is to measure the query speed and memory overhead of the http://www.eclipse.org/viatra/[VIATRA query framework] using organic SysML model instances. The measurements are taking place in a MagicDraw-based ecosystem. During the benchmark a properties of various queries are measured, while they are being executed using a number of query engine implementations.
 
 *Measured metrics:*
 
