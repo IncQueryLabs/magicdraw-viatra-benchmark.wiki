@@ -52,6 +52,10 @@ Sizes of each used model instance (number of total EObjects)
 The VIATRA Query Framework features multiple query evaluation backend implementations.
 
 * *Incremental backend based on Rete networks*: Stores individual constraints of queries along with their result sets in a graph network (Rete network). This network serves as a cache that is maintained on the fly as the model instance is modified. More information about the Rete algorithm can be found http://www.sciencedirect.com/science/article/pii/S0167642314000082[in the following article].
+
+NOTE: Queries in the https://incquerylabs.com/instaschema[InstaSchema] MagicDraw plug-in utilize the Rete backend
+
+
 * *Local search backend*: With the local-search backend, the search is restarted from scratch each time a query evaluation is requested. The search is executed based on a search plan that selects the first node to be matched and defines the order in which individual query constraints are evaluated. More information about the Rete and LS algorithms can be found http://www.sciencedirect.com/science/article/pii/S0950584915000051[here]
 * *Hybrid backend*: Combines the positive aspects of Rete and LS based querying. Allow the user to mark conditions to be executed solely by the Rete engine, while others will be executed using local search. This way certain patterns can be optimized to be run with the backend that match their characteristics the best.
 
