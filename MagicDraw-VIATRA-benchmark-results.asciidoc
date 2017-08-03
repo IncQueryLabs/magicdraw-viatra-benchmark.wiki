@@ -328,35 +328,44 @@ image::images\blocksOrRequirementsOrConstraints\result_size.png[Result set size]
 
 === transitiveSubstatesWithCheck3()
 
+Note that in this case there are more data sets than in the other cases. This is down to the fact, that apart from the standard Rete and LS based execution, this query is also measured via utilizing additional query evaluation methods:
+
+* *Hybrid:* In case of the hybrid execution, the patterns calculating the transitive closure are evaluated using the Rete-based backend, while the rest of the pattern is evaluated using local search.
+
+* *Hinted Local search:* In this case we provide the local search planner with hints regarding to the expected order in which the individual constraints should be evaluated. This can result in reduced planning and execution times.
+** *LocalSearch_ConditionFirstHint*: In this case, we provide the planner with a hint that forces the name condition part of the parent pattern to be evaluated before the transitive closure.
+** *LocalSearch_TCFirstHint*: In this case, we provide the planner with a hint that forces  the transitive closure to be evaluated before the name condition.
+
+
 ==== Evaluation time
 
-image::images\blocksOrRequirementsOrConstraints\init_time.png[Initialization time]
-image::images\blocksOrRequirementsOrConstraints\result_time.png[Query result set retrieval time]
+image::images\transitiveSubstatesWithCheck3\init_time.png[Initialization time]
+image::images\transitiveSubstatesWithCheck3\result_time.png[Query result set retrieval time]
 
 ==== Memory
 
-image::images\blocksOrRequirementsOrConstraints\init_memory.png[Memory after initialization]
-image::images\blocksOrRequirementsOrConstraints\init_memory_delta.png[Memory overhead after initialization]
+image::images\transitiveSubstatesWithCheck3\init_memory.png[Memory after initialization]
+image::images\transitiveSubstatesWithCheck3\init_memory_delta.png[Memory overhead after initialization]
 
 ==== Result set size
 
-image::images\blocksOrRequirementsOrConstraints\result_size.png[Result set size]
+image::images\transitiveSubstatesWithCheck3\result_size.png[Result set size]
 
 === alphabeticalDependencies()
 
 ==== Evaluation time
 
-image::images\blocksOrRequirementsOrConstraints\init_time.png[Initialization time]
-image::images\blocksOrRequirementsOrConstraints\result_time.png[Query result set retrieval time]
+image::images\alphabeticalDependencies\init_time.png[Initialization time]
+image::images\alphabeticalDependencies\result_time.png[Query result set retrieval time]
 
 ==== Memory
 
-image::images\blocksOrRequirementsOrConstraints\init_memory.png[Memory after initialization]
-image::images\blocksOrRequirementsOrConstraints\init_memory_delta.png[Memory overhead after initialization]
+image::images\alphabeticalDependencies\init_memory.png[Memory after initialization]
+image::images\alphabeticalDependencies\init_memory_delta.png[Memory overhead after initialization]
 
 ==== Result set size
 
-image::images\blocksOrRequirementsOrConstraints\result_size.png[Result set size]
+image::images\alphabeticalDependencies\result_size.png[Result set size]
 
 === circularDependencies()
 
