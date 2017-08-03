@@ -401,8 +401,6 @@ image::images\loopTransitionWithTriggerEffectEventNoGuard\result_size.png[Result
 
 === transitionPointingOutOfCompState()
 
-TODO RUN THIS QUERY AND UPDATE DIAGRAMS
-
 ==== Evaluation time
 
 image::images\transitionPointingOutOfCompState\init_time.png[Initialization time]
