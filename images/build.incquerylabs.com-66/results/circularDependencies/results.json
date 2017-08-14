@@ -1,0 +1,492 @@
+[
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 1040000,
+      "Tool": "LocalSearch"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "IndexingTime",
+            "MetricValue": "19559680460"
+          },
+          {
+            "MetricName": "Time",
+            "MetricValue": "19562710286"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "1057798312"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "1155940480"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "98142168"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "517489902"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "29"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  },
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 300000,
+      "Tool": "Rete"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "5722256733"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "593086872"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "603246168"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "10159296"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "214566"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "8"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  },
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 780000,
+      "Tool": "Rete"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "14530351689"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "852393616"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "914082376"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "61688760"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "815119"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "22"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  },
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 300000,
+      "Tool": "LocalSearch"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "IndexingTime",
+            "MetricValue": "5490847716"
+          },
+          {
+            "MetricName": "Time",
+            "MetricValue": "5494344427"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "586479856"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "609225496"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "22745640"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "181383031"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "8"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  },
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 1200000,
+      "Tool": "Rete"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "23328145830"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "1258853928"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "1359610680"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "100756752"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "655251"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "36"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  },
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 1040000,
+      "Tool": "Rete"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "19034153333"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "1058028568"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "1139716920"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "81688352"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "458089"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "29"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  },
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 1200000,
+      "Tool": "LocalSearch"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "IndexingTime",
+            "MetricValue": "23857061960"
+          },
+          {
+            "MetricName": "Time",
+            "MetricValue": "23860377852"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "1258242152"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "1379130536"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "120888384"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "618397024"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "36"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  },
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 540000,
+      "Tool": "LocalSearch"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "IndexingTime",
+            "MetricValue": "9221302885"
+          },
+          {
+            "MetricName": "Time",
+            "MetricValue": "9225379544"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "659160000"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "709626088"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "50466088"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "310211761"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "15"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  },
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 540000,
+      "Tool": "Rete"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "10098558652"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "658717128"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "700700592"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "41983464"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "422694"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "15"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  },
+  {
+    "Case": {
+      "CaseName": "circularDependencies",
+      "RunIndex": 1,
+      "Scenario": "SingleQueryScenario",
+      "Size": 780000,
+      "Tool": "LocalSearch"
+    },
+    "PhaseResults": [
+      {
+        "Metrics": [
+          {
+            "MetricName": "IndexingTime",
+            "MetricValue": "14893137256"
+          },
+          {
+            "MetricName": "Time",
+            "MetricValue": "14896293984"
+          },
+          {
+            "MetricName": "PreMemory",
+            "MetricValue": "856922288"
+          },
+          {
+            "MetricName": "Memory",
+            "MetricValue": "926385752"
+          },
+          {
+            "MetricName": "MemoryDelta",
+            "MetricValue": "69463464"
+          }
+        ],
+        "PhaseName": "MatcherInitPhase",
+        "Sequence": "1"
+      },
+      {
+        "Metrics": [
+          {
+            "MetricName": "Time",
+            "MetricValue": "387739590"
+          },
+          {
+            "MetricName": "MatchSetSize",
+            "MetricValue": "22"
+          }
+        ],
+        "PhaseName": "ResultSetRetrievalPhase",
+        "Sequence": "2"
+      }
+    ]
+  }
+]
