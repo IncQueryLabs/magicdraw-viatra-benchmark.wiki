@@ -314,6 +314,7 @@ pattern allBenchmarkedQueries(param : NamedElement) {
 === Run 66
 
 * Benchmark job URL: https://build.incquerylabs.com/jenkins/job/MagicDraw-Tools-Benchmark/66/
+* Benchmark result archive: https://github.com/IncQueryLabs/magicdraw-viatra-benchmark/releases/tag/Run66
 
 ==== allBenchmarkedQueries
 
