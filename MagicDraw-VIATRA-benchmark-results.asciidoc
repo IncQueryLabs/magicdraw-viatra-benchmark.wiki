@@ -322,7 +322,7 @@ pattern allBenchmarkedQueries(param : NamedElement) {
 [cols="a,a"]
 |===
 
-| image::images/build.incquerylabs.com-66/diagrams/allBenchmarkedQueries/init_time.png[Initialization time] | image::images/build.incquerylabs.com-66/diagrams/allBenchmarkedQueries/result_time.png[Query result set retrieval time]
+| image::images/build.incquerylabs.com-66/diagrams/allBenchMarkedQueries/init_time.png[Initialization time] | image::images/build.incquerylabs.com-66/diagrams/allBenchMarkedQueries/result_time.png[Query result set retrieval time]
 
 |===
 
@@ -330,7 +330,7 @@ pattern allBenchmarkedQueries(param : NamedElement) {
 [cols="a,a"]
 |===
 
-| image::images/build.incquerylabs.com-66/diagrams/allBenchmarkedQueries/init_memory.png[Memory after initialization] | image::images/build.incquerylabs.com-66/diagrams/allBenchmarkedQueries/init_memory_delta.png[Memory overhead after initialization]
+| image::images/build.incquerylabs.com-66/diagrams/allBenchMarkedQueries/init_memory.png[Memory after initialization] | image::images/build.incquerylabs.com-66/diagrams/allBenchMarkedQueries/init_memory_delta.png[Memory overhead after initialization]
 
 |===
 
